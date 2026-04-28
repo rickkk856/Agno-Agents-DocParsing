@@ -3,6 +3,7 @@
 - Extract content from PDF to parse in prompt
 - Use structured outputs to organize data and save output.json
 - Usable with free API Keys from Google AI Studio
+- Random PDF example was taken from the internet [url_here](https://armazviplprd.blob.core.windows.net/controle/estoque/documento/683130/0ae1da52b87d4afca05a1fc600ae6991.pdf)
 
 ## Environment Windows
 ```bash
@@ -107,3 +108,10 @@ python main.py matricula_imovel.pdf
   ]
 }
 ```
+---
+
+#### Known Limitations
+
+- There's no universal file-format for this type of document, which makes parsing more challenging.
+- Old documents are usually scanned or pictures so second page was not parsed as text properly.
+- Consider OCR algorithms or parse the image itself to the LLM, or both (OCR + LLM).
