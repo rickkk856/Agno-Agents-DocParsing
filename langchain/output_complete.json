@@ -1,0 +1,85 @@
+{
+  "registry_office": {
+    "name": "Cartório do 7º Ofício de Campos",
+    "city": "Campos dos Goytacazes",
+    "state_uf": "RJ"
+  },
+  "property_details": {
+    "matricula_number": "1.193",
+    "property_type": "Comércio",
+    "built_area_sqm": 1291.43,
+    "land_area_sqm": null,
+    "notes": "Loja nº 101 do Edifício “Cidade de Campos”, composto de salão térreo, sobreloja e 2º pavimento, com salão térreo constituído de local para caixa forte e banheiros, a sobreloja com salão, copa e banheiros e o 2º pavimento com salão comercial. Inclui uma vaga na garagem."
+  },
+  "address": {
+    "full": "Praça Salvador nº 21, Loja nº 101 do Edifício “Cidade de Campos”, 1º subdistrito do 1º distrito municipal, Campos dos Goytacazes, RJ",
+    "street": "Praça Salvador",
+    "number": "21",
+    "complement": "Loja nº 101 do Edifício “Cidade de Campos”",
+    "neighborhood": "1º subdistrito do 1º distrito municipal",
+    "city": "Campos dos Goytacazes",
+    "state_uf": "RJ",
+    "cep_code": null
+  },
+  "value": {
+    "amount": 7144698.92,
+    "currency": "Cruzeiros",
+    "reference_date": "1977-08-15",
+    "notes": "Valor de Cr$7.106.698,92 para loja e Cr$38.000,00 para vaga de garagem."
+  },
+  "owners": [
+    {
+      "name": "Banco Berj S.A",
+      "document_id": null,
+      "civil_status": null,
+      "marital_regime": null
+    }
+  ],
+  "events": [
+    {
+      "event_type": "Matrícula",
+      "date": "1977-08-17",
+      "description": "IMÓVEL: IDENTIFICAÇÃO NOMINAL: Loja nº 101 do Edifício “Cidade de Campos”, sito á Praça Salvador nº 21, nesta cidade, 1º subdistrito do 1º distrito municipal, composto de salão térreo, sobreloja e 2º pavimento, com área real de 1.266,29m2 sendo salão térreo constituído de local para caixa forte e banheiros, a sobreloja com salão, copa e banheiros e o 2º pavimento com salão comercial e respectiva fração de 0,160 e 48 do terreno e uma vaga na garagem, com área real de 25,14m2 e a respectiva fração ideal de 0,001830 do terreno que lhe corresponde.",
+      "parties": [
+        "Banrio - Administração Empreendimentos e Participações S/A."
+      ]
+    },
+    {
+      "event_type": "Compra e Venda",
+      "date": "1977-08-17",
+      "description": "O imóvel acima matriculado, constante da loja nº 101 do Edifício sito à Praça São Salvador nº 21, nesta cidade e uma vaga na garagem e, respectiva frações ideais do terreno foi adquirido por Banco do Estado do Rio de Janeiro S/A., sociedade de economia mista, com sede na cidade do Rio de Janeiro, na Avenida Nilo Peçanha nº 175, inscrito no C.G.C/MF. nº 33.147.315/0001-15, por compra feita a Banrio -administração Empreendimentos e Participações S/A., conforme escritura de compra e venda, lavrada em 15 de Agosto de 1977, nas Notas do Cartório do 7º Oficio desta Comarca, no valor de Cr$7.106.698,92 para loja e Cr$38.000,00 para vaga de garagem.",
+      "parties": [
+        "Banco do Estado do Rio de Janeiro S/A.",
+        "Banrio - Administração Empreendimentos e Participações S/A."
+      ]
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2012-07-23",
+      "description": "Prenotação nº 92.783 em 23/07/2012. (Av de Nova denominação). Cancelado em 14/09/12.",
+      "parties": null
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2012-09-14",
+      "description": "Prenotação nº 93.324 em 14/09/2012. (Nova denominação).",
+      "parties": null
+    },
+    {
+      "event_type": "Averbação",
+      "date": "2012-10-11",
+      "description": "Fica averbado o seguinte: a) que o Banco do Estado do Rio de Janeiro S/A, teve sua denominação alterada para Banco do Estado do Rio de Janeiro S.A Berj; e atualmente foi alterado para Banco Berj S.A; conforme Ata da Assembléia Geral Extraordinária datada de 03/11/2011, devidamente registrada na Junta Comercial do Estado do Rio de Janeiro (JUCERJA) sob o nº 000406316-9/2011 em 09/11/2011, anexos a requerimento de 03 de Julho de 2012, que ficam arquivados em cartório.",
+      "parties": [
+        "Banco do Estado do Rio de Janeiro S/A",
+        "Banco do Estado do Rio de Janeiro S.A Berj",
+        "Banco Berj S.A"
+      ]
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2014-04-14",
+      "description": "Tendo em vista a mudança para o sistema de fichas, o registro continua na Ficha nº. 001, da Matrícula nº. 1.193.",
+      "parties": null
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "registry_office": {
+    "name": "Cartório do 7º Ofício de Campos",
+    "city": "Campos dos Goytacazes",
+    "state_uf": "RJ"
+  },
+  "property_details": {
+    "matricula_number": "1.193",
+    "property_type": "Comércio",
+    "built_area_sqm": 1291.43,
+    "land_area_sqm": null,
+    "notes": "Loja nº 101 do Edifício “Cidade de Campos”, composto de salão térreo, sobreloja e 2º pavimento, com local para caixa forte e banheiros, salão, copa e banheiros, salão comercial. Inclui uma vaga na garagem."
+  },
+  "address": {
+    "full": "Praça Salvador nº 21, 1º subdistrito do 1º distrito municipal, Campos dos Goytacazes, RJ",
+    "street": "Praça Salvador",
+    "number": "21",
+    "complement": null,
+    "neighborhood": null,
+    "city": "Campos dos Goytacazes",
+    "state_uf": "RJ",
+    "cep_code": null
+  },
+  "value": {
+    "amount": 7144698.92,
+    "currency": "Cr$",
+    "reference_date": "1977-08-15",
+    "notes": "Valor da compra e venda, sendo Cr$7.106.698,92 para a loja e Cr$38.000,00 para a vaga de garagem."
+  },
+  "owners": [
+    {
+      "name": "Banco Berj S.A",
+      "document_id": "33.147.315/0001-15",
+      "civil_status": "Sociedade de Economia Mista",
+      "marital_regime": null
+    }
+  ],
+  "events": [
+    {
+      "event_type": "Matrícula",
+      "date": "1977-08-17",
+      "description": "Criação da matrícula para a Loja nº 101 do Edifício “Cidade de Campos” e uma vaga de garagem, tendo como proprietário inicial Banrio - Administração Empreendimentos e Participações S/A.",
+      "parties": [
+        "Banrio - Administração Empreendimentos e Participações S/A."
+      ]
+    },
+    {
+      "event_type": "Compra e Venda",
+      "date": "1977-08-17",
+      "description": "Aquisição do imóvel por Banco do Estado do Rio de Janeiro S/A. de Banrio - Administração Empreendimentos e Participações S/A., conforme escritura lavrada em 15 de Agosto de 1977.",
+      "parties": [
+        "Banco do Estado do Rio de Janeiro S/A.",
+        "Banrio - Administração Empreendimentos e Participações S/A."
+      ]
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2012-07-23",
+      "description": "Prenotação nº 92.783 (Av de Nova denominação). Cancelado em 14/09/12.",
+      "parties": null
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2012-09-14",
+      "description": "Prenotação nº 93.324 (Nova denominação).",
+      "parties": null
+    },
+    {
+      "event_type": "Averbação",
+      "date": "2012-10-11",
+      "description": "Alteração da denominação do proprietário de Banco do Estado do Rio de Janeiro S/A para Banco do Estado do Rio de Janeiro S.A Berj, e posteriormente para Banco Berj S.A.",
+      "parties": [
+        "Banco do Estado do Rio de Janeiro S/A",
+        "Banco do Estado do Rio de Janeiro S.A Berj",
+        "Banco Berj S.A"
+      ]
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2014-04-14",
+      "description": "Mudança para o sistema de fichas, o registro continua na Ficha nº. 001, da Matrícula nº. 1.193.",
+      "parties": null
+    }
+  ]
+}

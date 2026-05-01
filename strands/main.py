@@ -2,26 +2,31 @@
 main.py
 -------------------
 Reads a house/property PDF document and extracts structured data
-(address, type, area) using Agno Agents Framework + Google Gemini.
+(address, type, area) using Strands Agents + Google Api Keys with LiteLLM.
+
+Inference:
+    Binds structured output to the agent call, so that Strands handles JSON parsing automatically.
+    response = agent(prompt, structured_output_model=PropertyInfo)
 
 Requirements:
-    pip install -r requirements.txt
+    pip install strands-agents strands-agents[litellm] strands-agents-tools pdfplumber pydantic python-dotenv
 
 Usage:
-    Add GEMINI_API_KEY=your_key to .env file and run:
-    python main.py matricula_imovel.pdf
+    Configure AWS credentials (for Bedrock) or set ANTHROPIC_API_KEY, then run:
+    python ./strands/main.py matricula_imovel.pdf
 """
 
 import os
 import sys
 import json
-import time
 import pdfplumber
 from pydantic import BaseModel, Field
-from typing import Optional
+from typing import Optional, List
+from datetime import date
 
-from agno.agent import Agent
-from agno.models.google import Gemini
+from strands import Agent
+from strands.models.litellm import LiteLLMModel
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -56,12 +61,7 @@ class PropertyInfo(BaseModel):
     owner_marriage_regime: Optional[str] = Field(None, description="Se casado - Regime de bens do proprietário (Sócio, Comunhão, Separação, etc.).")
 '''
 
-# --------- Complete structured output
-
-from pydantic import BaseModel, Field
-from typing import Optional, List
-from datetime import date
-
+# --------- Structured output schema
 
 class RegistryOffice(BaseModel):
     name: Optional[str] = Field(None, description="Nome do cartório")
@@ -96,7 +96,10 @@ class PropertyOwner(BaseModel):
 
 class PropertyDetails(BaseModel):
     matricula_number: Optional[str] = Field(None, description="Número da matrícula")
-    property_type: Optional[str] = Field(None, description="Tipo de imóvel (Terreno, Residencia Unifamiliar, Residencia Multifamiliar, Apartamento, Condomínio, Comércio, Rural, Outro)")
+    property_type: Optional[str] = Field(
+        None,
+        description="Tipo de imóvel (Terreno, Residencia Unifamiliar, Residencia Multifamiliar, Apartamento, Condomínio, Comércio, Rural, Outro)"
+    )
     built_area_sqm: Optional[float] = Field(None, description="Área construída em metros quadrados (m²)")
     land_area_sqm: Optional[float] = Field(None, description="Área do terreno em metros quadrados (m²)")
     notes: Optional[str] = Field(None, description="Qualquer outro detalhe relevante encontrado sobre o imóvel")
@@ -114,11 +117,10 @@ class PropertyInfo(BaseModel):
     property_details: Optional[PropertyDetails] = None
     address: Optional[Address] = None
     value: Optional[PropertyValue] = None
-
     owners: Optional[List[PropertyOwner]] = None
-
-    # Registry History - a list of events (registrations, annotations) that have occurred on the property over time
-    events: Optional[List[RegistryEvent]] = Field(None, description="Histórico da matrícula (registros e averbações)")
+    events: Optional[List[RegistryEvent]] = Field(
+        None, description="Histórico da matrícula (registros e averbações)"
+    )
 
 
 # --------- PDF text extraction
@@ -140,65 +142,49 @@ def extract_text_from_pdf(pdf_path: str) -> str:
     return "\n\n".join(text_parts)
 
 
-# --------- Agent setup 
+# --------- Strands Agent setup
 
 def build_agent() -> Agent:
-    api_key = os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        raise EnvironmentError(
-            "GEMINI_API_KEY not set. Add it to your .env file: GEMINI_API_KEY=your_key"
-        )
+
+    model = LiteLLMModel(
+    client_args={
+        "api_key": os.environ.get("GEMINI_API_KEY"),
+    },
+    # Shift models according to availability and needs
+    #model_id="gemini/gemini-2.0-flash",
+    model_id="gemini/gemini-2.5-flash",
+    #model_id="gemini/gemini-2.5-flash-lite",
+    #model_id=id="gemini/gemini-3-flash-preview",
+    params={
+        #"max_tokens": 2000,
+        "temperature": 1.0,
+    }
+    )
 
     return Agent(
-        # Shift models according to availability and needs
-        model=Gemini(id="gemini-2.5-flash", api_key=api_key),
-        #model=Gemini(id="gemini-2.5-flash-lite", api_key=api_key),
-        #model=Gemini(id="gemini-3-flash-preview", api_key=api_key),        
-        
-        description="Você é um analista de extração de informações de documentos imobiliários.",
-        instructions=[
-            "Extraia as informações do imóvel do texto fornecido.",
-            "Retorne APENAS os campos estruturados solicitados. Se um campo estiver ausente, retorne null.",
-            "Converta os valores de área para m² quando possível.",
-            "Para property_type, normalize para: Terreno, Residencia Unifamiliar, Residencia Multifamiliar, Apartamento, Condomínio, Comércio, ou Outro.",
-            "Responda SOMENTE com um objeto JSON válido, sem texto adicional, sem markdown.",
-        ],
-        output_schema=PropertyInfo,
+        model=model,
+        system_prompt=(
+            "Você é um analista de extração de informações de documentos imobiliários. "
+            "Extraia as informações do imóvel do texto fornecido. "
+            "Retorne APENAS os campos estruturados como um objeto JSON válido, sem texto adicional, sem markdown. "
+            "Se um campo estiver ausente, retorne null. "
+            "Converta os valores de área para m² quando possível. "
+            "Para property_type, normalize para: Terreno, Residencia Unifamiliar, Residencia Multifamiliar, "
+            "Apartamento, Condomínio, Comércio, ou Outro."
+        ),
     )
 
 
-# --------- Response parsing 
+# --------- Response parsing not needed
+'''
+def parse_response(raw: str) -> PropertyInfo:
+    """Parse the agent's string response into a PropertyInfo Pydantic model."""
+    try:
+        clean = raw.strip()
+    except Exception as e:
+        pass
 
-def parse_response(response) -> PropertyInfo:
-    """
-    Safely parse an Agno RunResponse into PropertyInfo.
-    """
-    content = response.content
-
-    print("Raw Agent Response Content:\n", content)
-
-    # Validate Pydantic object
-    if isinstance(content, PropertyInfo):
-        return content
-
-    if not isinstance(content, str):
-        raise RuntimeError(f"Unexpected response.content type: {type(content)}\n{content}")
-
-    # Detect Possible API-level errors before trying to parse JSON
-    error_keywords = ("RESOURCE_EXHAUSTED", "UNAVAILABLE", "quota", "error", "Error")
-    if any(kw in content for kw in error_keywords):
-        # Check edge cases
-        if not content.strip().startswith("{"):
-            raise RuntimeError(
-                f"Gemini API error:\n{content}\n\n"
-                "💡 Fix options for 429 RESOURCE_EXHAUSTED:\n"
-                "   • Wait for your daily free-tier quota to reset\n"
-                "   • Enable billing: https://ai.dev/rate-limit\n"
-                "   • Use a different model, e.g. gemini-2.0-flash"
-            )
-
-    # Strip markdown fences if the model wrapped its JSON anyway
-    clean = content.strip()
+    # Strip markdown fences if present
     if clean.startswith("```"):
         clean = clean.split("\n", 1)[-1]
         clean = clean.rsplit("```", 1)[0].strip()
@@ -208,12 +194,13 @@ def parse_response(response) -> PropertyInfo:
     except Exception as e:
         raise RuntimeError(
             f"Could not parse response as PropertyInfo.\n"
-            f"Raw content:\n{content}\n"
+            f"Raw content:\n{raw}\n"
             f"Parse error: {e}"
         )
+'''
 
+# --------- Main
 
-# Main
 def main():
     pdf_path = sys.argv[1] if len(sys.argv) > 1 else "matricula_imovel.pdf"
 
@@ -221,42 +208,51 @@ def main():
     pdf_text = extract_text_from_pdf(pdf_path)
     print(f"   Extracted {len(pdf_text):,} characters from the document.\n")
 
-    prompt = f"""
-Abaixo está o texto extraído de um documento de imóvel.
-Extraia as informações do imóvel e retorne como dados estruturados.
+    prompt = (
+        "Abaixo está o texto extraído de um documento de imóvel.\n"
+        "Extraia as informações e retorne SOMENTE um objeto JSON válido "
+        "correspondente ao schema PropertyInfo, sem texto adicional.\n\n"
+        f"=== TEXTO DO DOCUMENTO ===\n{pdf_text}\n=== FIM DO DOCUMENTO ==="
+    )
 
-=== TEXTO DO DOCUMENTO ===
-{pdf_text}
-=== FIM DO DOCUMENTO ===
-"""
-
-    print("🤖 Enviando para Gemini via Agno Agent…")
+    print("🤖 Enviando para Gemini via Strands Agent…")
     agent = build_agent()
 
     max_retries = 3
-    result = None
+    result: Optional[PropertyInfo] = None
+
     for attempt in range(1, max_retries + 1):
         try:
-            response = agent.run(prompt)
-            print("Agent Response: ", response)
-            result = parse_response(response)
+            response = agent(prompt, structured_output_model=PropertyInfo)
+            
+            # structured_output is already a validated PropertyInfo — no parsing needed
+            result = response.structured_output
             break
-        except RuntimeError as e:
-            print(f"\n❌ Error.\n{e}")
+        except StructuredOutputException as e:
+            print(f"\n❌ Attempt {attempt}/{max_retries} - Structured output validation failed: {e}")
+            if attempt == max_retries:
+                raise
+        except Exception as e:
+            print(f"\n❌ Attempt {attempt}/{max_retries} failed: {e}")
+            if attempt == max_retries:
+                raise
 
     print("\n✅ Informações do Imóvel Extraídas")
     print("─" * 40)
-    
+
     output = json.dumps(
         result.model_dump(),
         indent=2,
         ensure_ascii=False,
-        default=str
+        default=str,
     )
     print(output)
 
-    with open("output.json", "w") as f:
+    os.makedirs("./strands", exist_ok=True)
+    with open("./strands/output.json", "w") as f:
         f.write(output)
+    print("\n💾 Saved to ./strands/output.json")
+
 
 if __name__ == "__main__":
     main()

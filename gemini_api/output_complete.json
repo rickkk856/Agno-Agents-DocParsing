@@ -1,0 +1,85 @@
+{
+  "registry_office": {
+    "name": "CARTÓRIO DO 7º OFÍCIO DE REGISTRO DE IMOVEIS, NOTAS E PROTESTO",
+    "city": "Campos dos Goytacazes",
+    "state_uf": "RJ"
+  },
+  "property_details": {
+    "matricula_number": "1.193",
+    "property_type": "Comércio",
+    "built_area_sqm": 1266.29,
+    "land_area_sqm": null,
+    "notes": "Loja nº 101 do Edifício “Cidade de Campos”. Composta de salão térreo, sobreloja e 2º pavimento. Salão térreo com local para caixa forte e banheiros, sobreloja com salão, copa e banheiros, e 2º pavimento com salão comercial. Inclui uma vaga na garagem com 25,14m2. Fração ideal do terreno correspondente à loja: 0,160 e 48. Fração ideal do terreno correspondente à vaga de garagem: 0,001830."
+  },
+  "address": {
+    "full": "Praça Salvador nº 21, Campos dos Goytacazes/RJ",
+    "street": "Praça Salvador",
+    "number": "21",
+    "complement": null,
+    "neighborhood": null,
+    "city": "Campos dos Goytacazes",
+    "state_uf": "RJ",
+    "cep_code": null
+  },
+  "value": {
+    "amount": 7144698.92,
+    "currency": "CRUZEIROS",
+    "reference_date": "1977-08-15",
+    "notes": "Valor referente à compra da loja (Cr$7.106.698,92) e da vaga de garagem (Cr$38.000,00)."
+  },
+  "owners": [
+    {
+      "name": "Banco Berj S.A",
+      "document_id": "33.147.315/0001-15",
+      "civil_status": null,
+      "marital_regime": null
+    }
+  ],
+  "events": [
+    {
+      "event_type": "Criação de Matrícula",
+      "date": "1977-08-17",
+      "description": "Matrícula nº 1.193 referente à Loja nº 101 do Edifício “Cidade de Campos”, com área real de 1.266,29m2 e uma vaga na garagem com área real de 25,14m2. Proprietário inicial: Banrio - Administração Empreendimentos e Participações S/A.",
+      "parties": [
+        "Banrio - Administração Empreendimentos e Participações S/A"
+      ]
+    },
+    {
+      "event_type": "Compra e Venda",
+      "date": "1977-08-17",
+      "description": "Aquisição do imóvel por Banco do Estado do Rio de Janeiro S/A (CNPJ 33.147.315/0001-15) de Banrio - Administração Empreendimentos e Participações S/A (CNPJ 42.517.326/0001-30), conforme escritura lavrada em 15 de Agosto de 1977. Valor total da transação: Cr$7.144.698,92.",
+      "parties": [
+        "Banco do Estado do Rio de Janeiro S/A",
+        "Banrio - Administração Empreendimentos e Participações S/A"
+      ]
+    },
+    {
+      "event_type": "Prenotação",
+      "date": "2012-07-23",
+      "description": "Prenotação nº 92.783 (Av de Nova denominação), cancelada em 14/09/2012.",
+      "parties": null
+    },
+    {
+      "event_type": "Prenotação",
+      "date": "2012-09-14",
+      "description": "Prenotação nº 93.324 (Nova denominação).",
+      "parties": null
+    },
+    {
+      "event_type": "Averbação de Alteração de Denominação Social",
+      "date": "2012-10-11",
+      "description": "Alteração da denominação social do Banco do Estado do Rio de Janeiro S/A para Banco do Estado do Rio de Janeiro S.A Berj, e posteriormente para Banco Berj S.A, conforme Ata da Assembléia Geral Extraordinária de 03/11/2011, registrada na JUCERJA em 09/11/2011.",
+      "parties": [
+        "Banco do Estado do Rio de Janeiro S/A",
+        "Banco do Estado do Rio de Janeiro S.A Berj",
+        "Banco Berj S.A"
+      ]
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2014-04-14",
+      "description": "Anotação sobre a continuidade do registro na Ficha nº. 001 da Matrícula nº. 1.193 devido à mudança para o sistema de fichas.",
+      "parties": null
+    }
+  ]
+}

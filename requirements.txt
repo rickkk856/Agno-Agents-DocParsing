@@ -1,6 +1,23 @@
+# Basics
+pdfplumber 
+pydantic 
+python-dotenv
+
+# Agno
 agno
 google-generativeai
+
+# Gemini API (native)
 google-genai
-pdfplumber
-pydantic
-python-dotenv
+
+# Google Agent Development Toolkit (Google ADK)
+google-adk
+
+# Langchain
+langchain
+langchain-google-genai 
+
+# Strands
+strands-agents 
+strands-agents[litellm] 
+strands-agents-tools
