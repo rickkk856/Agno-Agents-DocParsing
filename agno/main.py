@@ -14,6 +14,7 @@ Requirements:
 Usage:
     Add GEMINI_API_KEY=your_key to .env file and run:
     python ./agno/main.py matricula_imovel.pdf
+    python ./agno/main.py matricula_imovel.txt
 """
 
 import os
@@ -32,7 +33,7 @@ load_dotenv()
 
 
 # --------- Simple Structured output schema
-'''
+
 class PropertyInfo(BaseModel):
     """Structured data extracted from a property/house document."""
     # Registry Details
@@ -124,25 +125,39 @@ class PropertyInfo(BaseModel):
     # Registry History - a list of events (registrations, annotations) that have occurred on the property over time
     events: Optional[List[RegistryEvent]] = Field(None, description="Histórico da matrícula (registros e averbações)")
 
-
+'''
 # --------- PDF text extraction
 
-def extract_text_from_pdf(pdf_path: str) -> str:
-    if not os.path.exists(pdf_path):
-        raise FileNotFoundError(f"PDF not found: {pdf_path}")
+def extract_text(file_path: str) -> str:
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(f"File not found: {file_path}")
 
-    text_parts = []
-    with pdfplumber.open(pdf_path) as pdf:
-        for i, page in enumerate(pdf.pages, start=1):
-            page_text = page.extract_text()
-            if page_text:
-                text_parts.append(f"--- Page {i} ---\n{page_text}")
+    ext = os.path.splitext(file_path)[1].lower()
 
-    if not text_parts:
-        raise ValueError("No extractable text found in the PDF. It may be a scanned image.")
+    # --------- TXT handling
+    if ext == ".txt":
+        with open(file_path, "r", encoding="utf-8") as f:
+            text = f.read().strip()
+        if not text:
+            raise ValueError("The TXT file is empty.")
+        return text
 
-    return "\n\n".join(text_parts)
+    # --------- PDF handling
+    elif ext == ".pdf":
+        text_parts = []
+        with pdfplumber.open(file_path) as pdf:
+            for i, page in enumerate(pdf.pages, start=1):
+                page_text = page.extract_text()
+                if page_text:
+                    text_parts.append(f"--- Page {i} ---\n{page_text}")
 
+        if not text_parts:
+            raise ValueError("No extractable text found in the PDF. It may be a scanned image.")
+
+        return "\n\n".join(text_parts)
+
+    else:
+        raise ValueError(f"Unsupported file type: {ext}")
 
 # --------- Agent setup 
 
@@ -222,7 +237,7 @@ def main():
     pdf_path = sys.argv[1] if len(sys.argv) > 1 else "matricula_imovel.pdf"
 
     print(f"📄 Reading PDF: {pdf_path}")
-    pdf_text = extract_text_from_pdf(pdf_path)
+    pdf_text = extract_text(pdf_path)
     print(f"   Extracted {len(pdf_text):,} characters from the document.\n")
 
     prompt = f"""

@@ -1,0 +1,136 @@
+{
+  "registry_office": {
+    "name": "CARTÓRIO DO 7º OFÍCIO DE CAMPOS",
+    "city": "Campos dos Goytacazes",
+    "state_uf": "RJ"
+  },
+  "property_details": {
+    "matricula_number": "1.193",
+    "property_type": "Comércio",
+    "built_area_sqm": 1291.43,
+    "land_area_sqm": null,
+    "notes": "Loja nº 101 do Edifício 'Cidade de Campos', composto de salão térreo, sobreloja e 2º pavimento, com salão térreo constituído de local para caixa forte e banheiros, a sobreloja com salão, copa e banheiros e o 2º pavimento com salão comercial. Inclui uma vaga na garagem."
+  },
+  "address": {
+    "full": "Praça Salvador nº 21, Campos dos Goytacazes, RJ",
+    "street": "Praça Salvador",
+    "number": "21",
+    "complement": null,
+    "neighborhood": null,
+    "city": "Campos dos Goytacazes",
+    "state_uf": "RJ",
+    "cep_code": null
+  },
+  "value": {
+    "amount": 1585000.0,
+    "currency": "R$",
+    "reference_date": "2017-04-24",
+    "notes": "Valor de incorporação do imóvel."
+  },
+  "owners": [
+    {
+      "name": "Trenton Empreendimentos e Participacoes Ltda",
+      "document_id": "15.012712/0001-06",
+      "civil_status": null,
+      "marital_regime": null
+    }
+  ],
+  "events": [
+    {
+      "event_type": "Criação de Matrícula",
+      "date": "1977-08-17",
+      "description": "Criação da Matrícula nº 1.193 para a Loja nº 101 do Edifício 'Cidade de Campos' e uma vaga de garagem.",
+      "parties": null
+    },
+    {
+      "event_type": "Compra e Venda",
+      "date": "1977-08-17",
+      "description": "Aquisição do imóvel por Banco do Estado do Rio de Janeiro S/A. de Banrio - Administração Empreendimentos e Participações S/A. Valor total de Cr$7.144.698,92.",
+      "parties": [
+        "Banco do Estado do Rio de Janeiro S/A.",
+        "Banrio -Administração Empreendimentos e Participações S/A."
+      ]
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2012-07-23",
+      "description": "Prenotação nº 92.783 referente a nova denominação, cancelada em 14/09/2012.",
+      "parties": null
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2012-09-14",
+      "description": "Prenotação nº 93.324 referente a nova denominação.",
+      "parties": null
+    },
+    {
+      "event_type": "Averbação",
+      "date": "2012-10-11",
+      "description": "Alteração da denominação social do Banco do Estado do Rio de Janeiro S/A para Banco Berj S.A.",
+      "parties": [
+        "Banco do Estado do Rio de Janeiro S/A",
+        "Banco Berj S.A"
+      ]
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2014-04-14",
+      "description": "Prenotação 00001193/00001 referente a nova denominação da loja 101, cancelada.",
+      "parties": null
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2015-01-22",
+      "description": "Prenotação 00001193/00001 referente a alteração da denominação.",
+      "parties": null
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2015-01-22",
+      "description": "Prenotação 00001193/00001 referente a inscrição.",
+      "parties": null
+    },
+    {
+      "event_type": "Averbação",
+      "date": "2015-02-10",
+      "description": "Alteração da denominação do Banco BERJ S.A para Banco Bradesco BERJ S.A.",
+      "parties": [
+        "Banco BERJ S.A",
+        "Banco Bradesco BERJ S.A"
+      ]
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2015-06-11",
+      "description": "Prenotação 00001193/00001 referente a inscrição.",
+      "parties": null
+    },
+    {
+      "event_type": "Averbação",
+      "date": "2015-06-30",
+      "description": "Averbação da inscrição municipal da Loja 101 na PMcG sob o nº 48079, Cod. Log. nº 8753.",
+      "parties": null
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2017-01-31",
+      "description": "Prenotação 00001193/00001 referente a requerimento para Incorporação e Alteração de Denominação Social.",
+      "parties": null
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2017-03-30",
+      "description": "Prenotação 00001193/00001 referente a requerimento para Incorporação e Alteração de Denominação Social.",
+      "parties": null
+    },
+    {
+      "event_type": "Incorporação",
+      "date": "2017-04-24",
+      "description": "Imóvel incorporado pela Trenton Empreendimentos e Participacoes Ltda de Banco Bradesco BERJ S/A no valor de R$1.585.000,00.",
+      "parties": [
+        "Trenton Empreendimentos e Participacoes Ltda",
+        "Banco Bradesco BERJ S/A"
+      ]
+    }
+  ]
+}
