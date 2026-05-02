@@ -1,0 +1,77 @@
+{
+  "registry_office": {
+    "name": "Cartório do 7º Ofício de Campos",
+    "city": "Campos dos Goytacazes",
+    "state_uf": "RJ"
+  },
+  "property_details": {
+    "matricula_number": "1.193",
+    "property_type": "Comércio",
+    "built_area_sqm": 1266.29,
+    "land_area_sqm": null,
+    "notes": "Loja nº 101 do Edifício \"Cidade de Campos\", composta de salão térreo, sobreloja e 2º pavimento. Inclui uma vaga na garagem com área real de 25,14m2. As frações ideais do terreno correspondentes à loja e à vaga são de 0,160 e 48 e 0,001830, respectivamente."
+  },
+  "address": {
+    "full": "Praça Salvador nº 21, 1º subdistrito do 1º distrito municipal, Campos dos Goytacazes/RJ",
+    "street": "Praça Salvador",
+    "number": "21",
+    "complement": null,
+    "neighborhood": "1º subdistrito do 1º distrito municipal",
+    "city": "Campos dos Goytacazes",
+    "state_uf": "RJ",
+    "cep_code": null
+  },
+  "value": {
+    "amount": 7144698.92,
+    "currency": "Cr$",
+    "reference_date": "1977-08-15",
+    "notes": "Valor referente à compra da loja (Cr$7.106.698,92) e da vaga de garagem (Cr$38.000,00)."
+  },
+  "owners": [
+    {
+      "name": "Banco Berj S.A",
+      "document_id": "33.147.315/0001-15",
+      "civil_status": null,
+      "marital_regime": null
+    }
+  ],
+  "events": [
+    {
+      "event_type": "Compra e Venda",
+      "date": "1977-08-17",
+      "description": "Aquisição do imóvel (loja nº 101 e uma vaga na garagem) por Banco do Estado do Rio de Janeiro S/A de Banrio - Administração Empreendimentos e Participações S/A.",
+      "parties": [
+        "Banco do Estado do Rio de Janeiro S/A",
+        "Banrio - Administração Empreendimentos e Participações S/A"
+      ]
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2012-07-23",
+      "description": "Prenotação nº 92.783 (Av de Nova denominação). Cancelado em 14/09/12.",
+      "parties": null
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2012-09-14",
+      "description": "Prenotação nº 93.324 (Nova denominação).",
+      "parties": null
+    },
+    {
+      "event_type": "Averbação",
+      "date": "2012-10-11",
+      "description": "Alteração da denominação social do proprietário de Banco do Estado do Rio de Janeiro S/A para Banco do Estado do Rio de Janeiro S.A Berj e, posteriormente, para Banco Berj S.A.",
+      "parties": [
+        "Banco do Estado do Rio de Janeiro S/A",
+        "Banco do Estado do Rio de Janeiro S.A Berj",
+        "Banco Berj S.A"
+      ]
+    },
+    {
+      "event_type": "Anotação",
+      "date": "2014-04-14",
+      "description": "Migração do registro para o sistema de fichas (Ficha nº. 001 da Matrícula nº. 1.193).",
+      "parties": null
+    }
+  ]
+}

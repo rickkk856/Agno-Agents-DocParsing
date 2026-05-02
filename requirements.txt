@@ -21,3 +21,14 @@ langchain-google-genai
 strands-agents 
 strands-agents[litellm] 
 strands-agents-tools
+
+# LlamaIndex
+llama-index
+llama-index-llms-google-genai 
+
+# Pydantic AI
+pydantic-ai
+pydantic-ai-slim[google]
+
+# OpenAI SDK
+openai
